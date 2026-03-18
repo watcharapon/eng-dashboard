@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  app:
+    image: node:20-alpine
+    container_name: eng-dashboard
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "8080:8080"
+    environment:
+      - CHOKIDAR_USEPOLLING=true   # 👈 สำคัญสำหรับ file watch ใน Docker
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
